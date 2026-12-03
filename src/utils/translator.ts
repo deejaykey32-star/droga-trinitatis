@@ -185,30 +185,8 @@ async function fetchBatchTranslation(
 ): Promise<string[] | null> {
   if (batch.length === 0 || signal?.aborted) return [];
 
-  // Primary: Server-side Gemini /api/translate-batch (same contract as wnr365.pages.dev)
-  try {
-    const res = await fetchWithTimeout(
-      '/api/translate-batch',
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ targetLang, texts: batch }),
-      },
-      15_000,
-      signal
-    );
-    if (res.ok) {
-      const data = await res.json();
-      if (data?.success && Array.isArray(data.translations) && data.translations.length === batch.length) {
-        return data.translations as string[];
-      }
-    }
-  } catch {
-    if (signal?.aborted) return null;
-  }
-
-  // Fallback: MyMemory public translation API (exact fallback used by wnr365.pages.dev)
-  const fallbackResults = new Array<string | null>(batch.length).fill(null);
+  // Keyless client-side translation via MyMemory public endpoint
+  const results = new Array<string | null>(batch.length).fill(null);
   const concurrency = 3;
   for (let i = 0; i < batch.length; i += concurrency) {
     if (signal?.aborted) return null;
@@ -231,15 +209,15 @@ async function fetchBatchTranslation(
             }
             translatedParts.push(tr.trim());
           }
-          fallbackResults[i + offset] = translatedParts.join(' ');
+          results[i + offset] = translatedParts.join(' ');
         } catch {
-          // Ignore single-item fallback failure
+          // Ignore single-item translation failure
         }
       })
     );
   }
 
-  return fallbackResults.some(Boolean) ? fallbackResults.map((v, i) => v || batch[i]) : null;
+  return results.some(Boolean) ? results.map((v, i) => v || batch[i]) : null;
 }
 
 /**
