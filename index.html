@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Droga365 / Via Trinitatis 365 — Plan 365-dniowej pieszej pielgrzymki</title>
+    <meta
+      name="description"
+      content="Kompletny, 365-dniowy (plus 29 lutego) plan pieszej pielgrzymki łączącej Mały i Duży Trójkąt z teologią drogi, bilansem etapów i harmonogramem postojów."
+    />
+    <meta property="og:title" content="Droga365 / Via Trinitatis 365" />
+    <meta
+      property="og:description"
+      content="Kompletny, 365-dniowy (plus 29 lutego) plan pieszej pielgrzymki łączącej Mały i Duży Trójkąt z teologią drogi, bilansem etapów i harmonogramem postojów."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#FBF9F5" />
+    <script>
+      (function () {
+        try {
+          var m = localStorage.getItem('drogowskazy_theme');
+          var dark =
+            m === 'dark' ||
+            ((!m || m === 'system') &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) {
+            document.documentElement.classList.add('dark');
+            var tc = document.querySelector('meta[name="theme-color"]');
+            if (tc) tc.setAttribute('content', '#12100E');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#FBF9F5] text-[#1C1917] antialiased selection:bg-[#8C3B1A]/15 selection:text-[#1C1917]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

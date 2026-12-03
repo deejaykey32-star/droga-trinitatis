@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #FBF9F5;
+  --color-limestone: #F2EDE4;
+  --color-parchment: #E3DCCF;
+  --color-ink: #1C1917;
+  --color-ink-muted: #57534E;
+  --color-bronze: #8C3B1A;
+  --color-lapis: #1E3A8A;
+  --color-forest: #1C4532;
+}
+
+:root {
+  color-scheme: light;
+  --map-sea: #F4F1EA;
+  --map-land: #EAE4D7;
+  --map-land-stroke: #CFC5B4;
+  --map-grid: #E3DCCF;
+  --map-grid-text: #8A8277;
+  --map-sea-label: #7C8EA6;
+  --map-ink: #1C1917;
+  --map-muted: #57534E;
+  --map-card: #FBF9F5;
+  --map-accent: #8C3B1A;
+  --map-route-alt: #5B4B3A;
+  --map-lapis: #1E3A8A;
+  --map-sea-route: #1D4ED8;
+  --map-sinai: #9A3412;
+  --map-forest: #1C4532;
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-paper: #12100E;
+  --color-limestone: #1B1814;
+  --color-parchment: #28231D;
+  --color-ink: #F3EFE6;
+  --color-ink-muted: #A39A8E;
+  --color-bronze: #E38E5C;
+  --color-lapis: #86AEFF;
+  --color-forest: #62B889;
+
+  --map-sea: #14171D;
+  --map-land: #221E1A;
+  --map-land-stroke: #3D362E;
+  --map-grid: #292520;
+  --map-grid-text: #8F877B;
+  --map-sea-label: #6F85A3;
+  --map-ink: #F3EFE6;
+  --map-muted: #A39A8E;
+  --map-card: #1A1714;
+  --map-accent: #E38E5C;
+  --map-route-alt: #C7AD8E;
+  --map-lapis: #7CA6F7;
+  --map-sea-route: #60A5FA;
+  --map-sinai: #EA8F5B;
+  --map-forest: #5BB98C;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Museum Monograph Editorial Drop Cap */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.35rem;
+  font-weight: 600;
+  line-height: 0.85;
+  float: left;
+  margin-right: 0.65rem;
+  margin-top: 0.2rem;
+  color: var(--color-bronze);
+}
+
+/* Comprehensive Museum-Archival Dark Mode Token Mapping */
+html.dark body {
+  background-color: #12100E;
+  color: #F3EFE6;
+}
+
+/* Surfaces */
+html.dark .bg-\[\#FBF9F5\] { background-color: #12100E; }
+html.dark .bg-\[\#FBF9F5\]\/95 { background-color: rgba(18, 16, 14, 0.94); }
+html.dark .bg-\[\#F2EDE4\] { background-color: #1B1814; }
+html.dark .bg-\[\#F2EDE4\]\/80 { background-color: rgba(27, 24, 20, 0.88); }
+html.dark .bg-\[\#F2EDE4\]\/70 { background-color: rgba(27, 24, 20, 0.78); }
+html.dark .bg-\[\#F2EDE4\]\/60 { background-color: rgba(27, 24, 20, 0.68); }
+html.dark .bg-\[\#F5F1E8\] { background-color: #1E1A16; }
+html.dark .bg-\[\#F5F1E8\]\/80 { background-color: rgba(30, 26, 22, 0.85); }
+html.dark .bg-\[\#F5F1E8\]\/60 { background-color: rgba(30, 26, 22, 0.65); }
+html.dark .bg-\[\#F8F5EE\] { background-color: #1A1713; }
+html.dark .bg-\[\#EBE5DA\] { background-color: #26211C; }
+html.dark .bg-\[\#E7E1D6\] { background-color: #2A241E; }
+html.dark .bg-\[\#EAE4D7\] { background-color: #2A241E; }
+html.dark .bg-\[\#1C1917\]\/55 { background-color: rgba(5, 4, 3, 0.76); }
+
+/* Schedule semantic row tints in dark mode */
+html.dark .bg-\[\#8C3B1A\]\/\[0\.055\] { background-color: rgba(227, 142, 92, 0.09); }
+html.dark .bg-\[\#8C3B1A\]\/\[0\.10\] { background-color: rgba(227, 142, 92, 0.16); }
+html.dark .bg-\[\#8C3B1A\]\/\[0\.16\] { background-color: rgba(227, 142, 92, 0.24); }
+html.dark .bg-\[\#1E3A8A\]\/\[0\.035\] { background-color: rgba(134, 174, 255, 0.09); }
+
+/* Primary Dark/Accent Buttons */
+html.dark .bg-\[\#1C1917\] {
+  background-color: #EAE3D2;
+}
+html.dark .bg-\[\#1C1917\].text-\[\#FBF9F5\],
+html.dark .bg-\[\#1C1917\] .text-\[\#FBF9F5\] {
+  color: #12100E;
+}
+html.dark .bg-\[\#8C3B1A\] {
+  background-color: #B85328;
+}
+html.dark .bg-\[\#8C3B1A\].text-\[\#FBF9F5\],
+html.dark .bg-\[\#8C3B1A\] .text-\[\#FBF9F5\] {
+  color: #FBF9F5;
+}
+
+/* Borders & Dividers */
+html.dark .border-\[\#DFD8CA\] { border-color: #322C25; }
+html.dark .border-\[\#D5CCBC\] { border-color: #3D362E; }
+html.dark .border-\[\#ECE6DB\] { border-color: #2B2620; }
+html.dark .border-\[\#EBE5DA\] { border-color: #2B2620; }
+html.dark .border-\[\#E5DEC9\] { border-color: #322C25; }
+html.dark .border-\[\#E4DDD0\] { border-color: #322C25; }
+html.dark .border-\[\#8C3B1A\] { border-color: #C76134; }
+html.dark .border-\[\#8C3B1A\]\/35 { border-color: rgba(227, 142, 92, 0.4); }
+html.dark .divide-\[\#DFD8CA\] > :not(:last-child) { border-color: #322C25; }
+html.dark .divide-\[\#ECE6DB\] > :not(:last-child) { border-color: #29241E; }
+html.dark .divide-\[\#E4DDD0\] > :not(:last-child) { border-color: #322C25; }
+
+/* Typography Ink Hierarchy */
+html.dark .text-\[\#1C1917\] { color: #F3EFE6; }
+html.dark .text-\[\#292524\] { color: #E2DBD0; }
+html.dark .text-\[\#44403C\] { color: #C7BEB2; }
+html.dark .text-\[\#57534E\] { color: #A69D91; }
+html.dark .text-\[\#78716C\] { color: #91887C; }
+html.dark .text-\[\#8C3B1A\] { color: #E59260; }
+html.dark .text-\[\#1E3A8A\] { color: #8AB2FF; }
+html.dark .text-\[\#1E3A8A\]\/80 { color: rgba(138, 178, 255, 0.85); }
+html.dark .text-\[\#1C4532\] { color: #67C291; }
+html.dark .text-\[\#CFC5B4\],
+html.dark .text-\[\#C6BDAD\] { color: #544B41; }
+
+/* Hover States */
+html.dark .hover\:bg-\[\#F2EDE4\]:hover { background-color: #27221C; }
+html.dark .hover\:bg-\[\#E7E1D6\]:hover { background-color: #342E27; }
+html.dark .hover\:bg-\[\#EAE3D5\]:hover { background-color: #26211B; }
+html.dark .hover\:bg-\[\#EAE4D7\]:hover { background-color: #2E2822; }
+html.dark .hover\:bg-\[\#F5F1E8\]\/80:hover { background-color: rgba(42, 36, 30, 0.85); }
+html.dark .hover\:bg-\[\#8C3B1A\]:hover { background-color: #C76134; color: #FBF9F5; }
+html.dark .hover\:bg-\[\#732F14\]:hover { background-color: #A14620; color: #FBF9F5; }
+html.dark .hover\:text-\[\#1C1917\]:hover { color: #FBF9F5; }
+html.dark .hover\:text-\[\#8C3B1A\]:hover { color: #F0A373; }
+html.dark .hover\:text-\[\#1E3A8A\]:hover { color: #A8C7FF; }
+
+/* Select / Input dropdown readability in dark mode */
+html.dark select option {
+  background-color: #1B1814;
+  color: #F3EFE6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header, .no-print {
+    display: none !important;
+  }
+  body, html.dark body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  table {
+    page-break-inside: auto;
+  }
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+}

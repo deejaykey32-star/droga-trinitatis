@@ -1,0 +1,6 @@
+{
+  "name": "Droga365 / Via Trinitatis 365",
+  "description": "Kompletny, 365-dniowy (plus 29 lutego) plan pieszej pielgrzymki łączącej Mały i Duży Trójkąt z teologią drogi, bilansem etapów i harmonogramem postojów.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
