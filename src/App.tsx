@@ -47,6 +47,8 @@ export default function App() {
   // Light / Dark Mode state (same persistence & system fallback as wnr365.pages.dev)
   const [themePref, setThemePref] = useState<ThemePref>(() => {
     try {
+      const urlTheme = new URLSearchParams(window.location.search).get('theme');
+      if (urlTheme === 'dark' || urlTheme === 'light') return urlTheme;
       const saved = localStorage.getItem('drogowskazy_theme');
       if (saved === 'dark' || saved === 'light' || saved === 'system') return saved;
     } catch {
@@ -117,11 +119,7 @@ export default function App() {
       localStorage.setItem('drogowskazy_lang', clean);
       document.documentElement.lang = clean === 'pl' ? 'pl-PL' : clean;
       const url = new URL(window.location.href);
-      if (clean === 'pl') {
-        url.searchParams.delete('lang');
-      } else {
-        url.searchParams.set('lang', clean);
-      }
+      url.searchParams.set('lang', clean);
       window.history.replaceState({}, '', url.toString());
     } catch {
       // ignore
@@ -136,14 +134,19 @@ export default function App() {
     return attachDomTranslator(rootEl, currentLang, setIsTranslating);
   }, [currentLang]);
 
-  // Support external parent postMessage language sync (DROGA365_SET_LANG from wnr365.pages.dev)
+  // Support external parent postMessage language & theme sync (DROGA365_SET_LANG from wnr365.pages.dev / Peligrim365)
   useEffect(() => {
     const onMsg = (ev: MessageEvent) => {
-      if (ev.data?.type === 'DROGA365_SET_LANG' && typeof ev.data.lang === 'string') {
+      if (!ev.data || typeof ev.data !== 'object') return;
+      if (ev.data.type === 'DROGA365_SET_LANG' && typeof ev.data.lang === 'string') {
         const next = ev.data.lang.trim().toLowerCase();
         if (VALID_LANG_CODES.has(next)) {
           handleLanguageChange(next);
         }
+      }
+      const incomingTheme = ev.data.theme ?? ev.data.mode;
+      if (incomingTheme === 'dark' || incomingTheme === 'light') {
+        setThemePref(incomingTheme);
       }
     };
     window.addEventListener('message', onMsg);

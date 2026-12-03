@@ -19,7 +19,8 @@
     <script>
       (function () {
         try {
-          var m = localStorage.getItem('drogowskazy_theme');
+          var urlTheme = new URLSearchParams(window.location.search).get('theme');
+          var m = urlTheme || localStorage.getItem('drogowskazy_theme');
           var dark =
             m === 'dark' ||
             ((!m || m === 'system') &&

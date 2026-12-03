@@ -185,7 +185,32 @@ async function fetchBatchTranslation(
 ): Promise<string[] | null> {
   if (batch.length === 0 || signal?.aborted) return [];
 
-  // Keyless client-side translation via MyMemory public endpoint
+  // 1. Primary: central Cloudflare Workers AI + 30-day Edge Cache batch endpoint
+  try {
+    const res = await fetchWithTimeout(
+      'https://widokinaraj.pl/api/translate-batch',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ targetLang, texts: batch, sourceLang: 'pl' }),
+      },
+      12000,
+      signal
+    );
+    if (res.ok) {
+      const data = (await res.json()) as { translations?: unknown };
+      if (Array.isArray(data.translations) && data.translations.length === batch.length) {
+        return data.translations.map((v, i) =>
+          typeof v === 'string' && v.trim() ? v.trim() : batch[i]
+        );
+      }
+    }
+  } catch {
+    if (signal?.aborted) return null;
+    // fall through to MyMemory backup
+  }
+
+  // 2. Fallback: keyless client-side translation via MyMemory public endpoint
   const results = new Array<string | null>(batch.length).fill(null);
   const concurrency = 3;
   for (let i = 0; i < batch.length; i += concurrency) {
