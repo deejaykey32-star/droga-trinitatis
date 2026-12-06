@@ -20,7 +20,7 @@ export const STAGES: StageDefinition[] = [
     subtitle: 'Kochłowice — Jasna Góra — Łagiewniki — Kochłowice',
     dateRange: '14 VI – 28 VI',
     keyPoints: 'Kochłowice (start), Jasna Góra, 7 dni ciszy (18–24 VI): kulminacja 21 VI na Pustyni Błędowskiej, pobyt w Ojcowie w Dzień Ojca (23 VI), Łagiewniki, Kalwaria, Kochłowice (meta)',
-    theologicalNote: 'Pętla otwierająca z Kochłowic; obejmuje 7-dniową Przerwę Letnią w ciszy (18–24 VI) — znak Pierwszego Rozmnożenia Chleba (Mt 14,13–21: zbawienie Izraela) z kulminacją 21 VI na Pustyni Błędowskiej i pobytem w Ojcowie w Dzień Ojca (23 VI).',
+    theologicalNote: 'Pętla otwierająca z Kochłowic; obejmuje 7-dniową Przerwę Letnią w ciszy (18–24 VI, jeden stały zakres 30 minut kontemplacji ciszy dziennie — jak w przerwie zimowej i 2. części Etapu 4) — znak Pierwszego Rozmnożenia Chleba (Mt 14,13–21: zbawienie Izraela) z kulminacją 21 VI (w urodziny autora) na Pustyni Błędowskiej i pobytem w Ojcowie w Dzień Ojca (23 VI).',
     accentColor: '#8C3B1A',
   },
   {
@@ -53,7 +53,7 @@ export const STAGES: StageDefinition[] = [
     subtitle: 'Bazylika Matki Bożej Większej (Santa Maria Maggiore · Sacra Culla)',
     dateRange: '17 XII – 24 XII',
     keyPoints: 'Santa Maria Maggiore („Betlejem Zachodu”), Relikwie Świętego Żłóbka, Antyfony „O”, Przesilenie zimowe 21 XII (O Oriens), Pasterka',
-    theologicalNote: 'Drugie rozmnożenie chleba (Mt 15,29–39: 7 chlebów, 7 koszów) — zbawienie pogan całego świata oraz osiem dni zatrzymania (symbol Ósmego Dnia i Zmartwychwstania).',
+    theologicalNote: 'Drugie rozmnożenie chleba (Mt 15,29–39: 7 chlebów, 7 koszów) — zbawienie pogan całego świata oraz osiem dni zatrzymania (symbol Ósmego Dnia i Zmartwychwstania) z jednym stałym zakresem 30 minut kontemplacji ciszy dziennie (jak w przerwie letniej i 2. części Etapu 4).',
     accentColor: '#8C3B1A',
   },
   {

@@ -211,14 +211,14 @@ export async function loadFullReadingsForBlogDay(blogDay: number): Promise<Loade
       isBreak: true,
       cycleLabel: `Letnia Przerwa Modlitewna · Dzień ${dayInBreak} z 7 (18 – 24 czerwca)`,
       title: `Letnia Przerwa Modlitewna (${dayInBreak}/7) — ${intro.sub}`,
-      subtitle: '7-dniowe zanurzenie w ciszy przed rozpoczęciem Cyklu 2',
+      subtitle: '7-dniowe zanurzenie w ciszy (Kontemplacja Ciszy: 30 minut dziennie) przed rozpoczęciem Cyklu 2',
       ref: intro.ref,
       passage: intro.passage,
       meditation: intro.med,
       hailMaryClauses: intro.cl || [],
       prayer: intro.prayer || '',
       breakDescription:
-        'Czas dziękczynienia za owoce Cyklu 1, wyciszenia i modlitwy przygotowawczej (zawieszenie codziennej tajemnicy różańcowej). Cykl 2 rozpocznie się 25 czerwca (kolejnych 7 ksiąg historycznych, tematy mądrościowe i prorockie, nowe rozważania życia Jezusa i Maryi oraz dzieje Kościoła).',
+        'Czas dziękczynienia za owoce Cyklu 1 oraz codziennej kontemplacji ciszy — jeden stały zakres 30 minut (wspólny dla przerwy letniej, przerwy zimowej oraz 2. części Etapu 4). Cykl 2 rozpocznie się 25 czerwca (kolejnych 7 ksiąg historycznych, tematy mądrościowe i prorockie, nowe rozważania życia Jezusa i Maryi oraz dzieje Kościoła).',
       nextCycleDate: '25 czerwca (Cykl 2)',
     };
   } else if (d >= 183 && d <= 357 && rhzC2) {
@@ -242,14 +242,14 @@ export async function loadFullReadingsForBlogDay(blogDay: number): Promise<Loade
       isBreak: true,
       cycleLabel: `Adwentowa Przerwa Przedświąteczna · Dzień ${dayInBreak} z 8 (17 – 24 grudnia)`,
       title: `Adwentowa Przerwa Przedświąteczna (${dayInBreak}/8) — ${intro.sub}`,
-      subtitle: 'Wielkie Antyfony „O” · Adwentowe oczekiwanie przy Świętym Żłóbku',
+      subtitle: 'Wielkie Antyfony „O” · Kontemplacja Ciszy: 30 minut dziennie przy Świętym Żłóbku',
       ref: intro.ref,
       passage: intro.passage,
       meditation: intro.med,
       hailMaryClauses: intro.cl || [],
       prayer: intro.prayer || '',
       breakDescription:
-        'Czas bezpośredniego przygotowania serc na Uroczystość Narodzenia Pańskiego wraz z Wielkimi Antyfonami Adwentowymi. Od 25 grudnia rozpocznie się powtórzenie Cyklu 1 (od Stworzenia Świata do Paruzji).',
+        'Czas bezpośredniego przygotowania serc na Uroczystość Narodzenia Pańskiego: codzienna kontemplacja ciszy — jeden stały zakres 30 minut (wspólny dla przerwy zimowej, przerwy letniej oraz 2. części Etapu 4) wraz z Wielkimi Antyfonami Adwentowymi. Od 25 grudnia rozpocznie się powtórzenie Cyklu 1 (od Stworzenia Świata do Paruzji).',
       nextCycleDate: '25 grudnia (Cykl 1)',
     };
   }
