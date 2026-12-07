@@ -181,8 +181,8 @@ export function DayReadingsModal({
       const r = readings.nowyRhz;
       const hailMarys = r.hailMaryClauses
         .map(
-          (cl, idx) =>
-            `${idx + 1}. Zdrowaś Maryjo, łaski pełna, Pan z Tobą, błogosławionaś Ty między niewiastami i błogosławiony owoc żywota Twojego, Jezus, ${cl} Święta Maryjo, Matko Boża, módl się za nami grzesznymi teraz i w godzinę śmierci naszej. Amen.`
+          (cl) =>
+            `Zdrowaś Maryjo, łaski pełna, Pan z Tobą, błogosławionaś Ty między niewiastami i błogosławiony owoc żywota Twojego, Jezus, ${cl.trim().replace(/\.+$/, '')}. Święta Maryjo, Matko Boża, módl się za nami grzesznymi, teraz i w godzinę śmierci naszej. Amen.`
         )
         .join('\n');
       return [
@@ -191,11 +191,11 @@ export function DayReadingsModal({
         r.breakDescription || '',
         `Pismo Święte (${r.ref}):\n${r.passage}`,
         `Rozważanie:\n${r.meditation}`,
-        `Ojcze nasz:\n${LORD_PRAYER}`,
-        hailMarys ? `10 Zdrowaś Maryjo:\n${hailMarys}` : '',
-        `Chwała Ojcu:\n${GLORY_BE}`,
-        `Modlitwa Fatimska:\n${FATIMA_PRAYER}`,
-        r.prayer ? `Modlitwa owocu tajemnicy:\n${r.prayer}` : '',
+        LORD_PRAYER,
+        hailMarys,
+        GLORY_BE,
+        FATIMA_PRAYER,
+        r.prayer || '',
       ]
         .filter(Boolean)
         .join('\n\n');
