@@ -43,6 +43,54 @@ const GLORY_BE =
 const FATIMA_PRAYER =
   'O mój Jezu, przebacz nam nasze grzechy, zachowaj nas od ognia piekielnego, zaprowadź wszystkie dusze do nieba i dopomóż szczególnie tym, którzy najbardziej potrzebują Twojego miłosierdzia.';
 
+function cleanBibliaContentForSpeech(raw: string): string {
+  const c = raw || '';
+  const idx = c.search(/\n##\s*2\.\s/);
+  const scripture = idx === -1 ? c : c.slice(0, idx);
+  const commentary = idx === -1 ? '' : c.slice(idx);
+
+  const cleanScripture = scripture
+    .split('\n')
+    .filter((line) => !/^\s*#/.test(line))
+    .join('\n')
+    .replace(/<werset\s+nr\s*=\s*"?\s*(?:\*\*\s*\d+[a-z]?\s*\*\*|\d+[a-z]?)?\s*"?\s*\/?>?/gi, ' ')
+    .replace(/<\/?[a-z][^>]*>/gi, ' ')
+    .replace(/«««?[^»]*»»»?/g, ' ')
+    .replace(/\*\*\s*\d+[a-z]?(?:\s*[–-]\s*\d+[a-z]?)?\s*\*\*/gi, ' ')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, '')
+    .replace(/^\s*\d+[a-z]?\s+(?=[\p{L}„«"—–\-\[\(])/gmu, '')
+    .replace(/Słowo nauki i świadectwa wiary z księgi:\s*[^.]+\.\s*/gi, '')
+    .replace(/\(\s*\)|<\s*>|\[\s*\]/g, ' ')
+    .replace(/[<>\[\]]/g, '')
+    .replace(/^\s*-{3,}\s*$/gm, '')
+    .replace(/[*_]/g, '')
+    .replace(/(^|\s)\.\s*(?=\s|$)/g, ' ')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n\s*\n+/g, '\n\n')
+    .trim();
+
+  const cleanCommentary = commentary
+    .split('\n')
+    .map((line) => {
+      if (/^\s*#{1,6}\s*/.test(line)) return '';
+      return line
+        .replace(/^\s*(?:\d+\.|[-•*])\s+/, '')
+        .replace(/^\s*>\s?/, '');
+    })
+    .join('\n')
+    .replace(/^\s*-{3,}\s*$/gm, '')
+    .replace(/\s*\((?:(?:por\.\s*)?(?:ww?\.|KKK|rozdz(?:iały|iał)?\.?|[1-4]?\s*\p{Lu}\p{Ll}{0,5})\s*\d[^()]*|\d+\s*,\s*\d[^()]*)\)/gu, '')
+    .replace(/\s*[–-]\s*(?:[1-4]\s*)?\p{Lu}\p{Ll}{0,4}\s+\d+(?:\s*,\s*\d+(?:\s*[–-]\s*\d+)?)?(?=\))/gu, '')
+    .replace(/[Ͱ-Ͽἀ-῿֐-׿]+/g, ' ')
+    .replace(/\(\s*[,;\s]*\)/g, ' ')
+    .replace(/[*_]/g, '')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n\s*\n+/g, '\n\n')
+    .trim();
+
+  return [cleanScripture, cleanCommentary].filter(Boolean).join('\n\n');
+}
+
 function renderCleanParagraphs(raw: string) {
   const blocks = raw
     .replace(/\r\n/g, '\n')
@@ -202,7 +250,7 @@ export function DayReadingsModal({
     }
     const idx = Number(activeTab.slice(1)) - 1;
     const b = readings.biblia[idx];
-    return `${b.title}\n\n${b.content}`;
+    return cleanBibliaContentForSpeech(b.content);
   }, [readings, activeTab, day, effectiveDate]);
 
   const activeExternalUrl =
