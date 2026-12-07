@@ -223,7 +223,11 @@ export function DayReadingsModal({
 
     if (!readings) return '';
     if (activeTab === 'wnr') {
-      return `${readings.wnr.title}\n\n${readings.wnr.content}`;
+      const cleanWnr = (readings.wnr.content || '')
+        .replace(/Widoki na Raj\s*[—–\-|•,]\s*(?:WnR365|Widoki na Raj 365)(?:\s*[—–\-|•,]?\s*eMBiK365(?:\s*[—–\-|•,]\s*(?:widokinaraj\.pl|Widoki na Raj,?\s*pl))?|\s*\(Dzień\s*\d+\))?/gi, ' ')
+        .replace(/[ \t]{2,}/g, ' ')
+        .trim();
+      return `${readings.wnr.title}\n\n${cleanWnr}`;
     }
     if (activeTab === 'nowyrhz') {
       const r = readings.nowyRhz;
