@@ -64,7 +64,17 @@ function splitIntoChunks(text: string, maxLen: number): string[] {
     }
   }
   if (current.trim()) chunks.push(current.trim());
-  return chunks;
+  const deduped: string[] = [];
+  for (const c of chunks) {
+    const trimmed = c.trim();
+    if (!trimmed) continue;
+    const norm = trimmed.toLowerCase().replace(/\s+/g, ' ');
+    const prevNorm = deduped.length > 0 ? deduped[deduped.length - 1].toLowerCase().replace(/\s+/g, ' ') : '';
+    if (norm !== prevNorm) {
+      deduped.push(trimmed);
+    }
+  }
+  return deduped;
 }
 
 export function TtsAudioPlayer({ text, label, compact = false }: TtsAudioPlayerProps) {
@@ -78,6 +88,7 @@ export function TtsAudioPlayer({ text, label, compact = false }: TtsAudioPlayerP
   const [error, setError] = useState<string | null>(null);
 
   const sessionIdRef = useRef<number>(0);
+  const activeUtteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   // Track active document language (synced with 16-language selector)
   useEffect(() => {
@@ -167,17 +178,22 @@ export function TtsAudioPlayer({ text, label, compact = false }: TtsAudioPlayerP
 
       setStatus('playing');
       const utter = new SpeechSynthesisUtterance(spokenText);
+      activeUtteranceRef.current = utter;
       utter.lang = langMeta.bcp47;
       utter.rate = localRate;
       const chosen = localVoices.find((v) => v.name === selectedLocalVoice);
       if (chosen) utter.voice = chosen;
 
+      let settled = false;
+
       utter.onend = () => {
-        if (sessionIdRef.current !== mySession) return;
+        if (settled || sessionIdRef.current !== mySession) return;
+        settled = true;
         speakNext(idx + 1);
       };
       utter.onerror = (ev) => {
-        if (sessionIdRef.current !== mySession) return;
+        if (settled || sessionIdRef.current !== mySession) return;
+        settled = true;
         if (ev.error === 'interrupted' || ev.error === 'canceled') return;
         setError('Lektor przeglądarkowy napotkał błąd odtwarzania.');
         setStatus('idle');
